@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+
+# Large generated/source data: keep outside normal Git commits.
+*.csv
+*.xlsx
+*.xls
+*.zip
+*.parquet
+*.feather
+
+# Allow lightweight documentation and schema files in data directories.
+!data/**/README.md
+!data/**/*.schema.json
+
+# Local outputs and temporary files
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
