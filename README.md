@@ -16,7 +16,13 @@ Fields such as rent, sales, costs, revenue, and profit in the generated scenario
 
 Use the separate research/market-range source files and authoritative sources to verify local market values before drawing real-world conclusions.
 
-## Expected local files
+## Repository contents
+
+- `docs/data-dictionary.md` — provenance and usage notes.
+- `scripts/merge_dataset_parts.py` — validates all numbered CSV parts and optionally joins them into one CSV.
+- `.gitignore` — prevents large generated data files and local secrets from being committed accidentally.
+
+## Dataset files
 
 The 20-way split archive contains:
 
@@ -39,14 +45,33 @@ Large generated CSVs and ZIP archives are not committed to this repository throu
 ```text
 .
 ├── README.md
+├── .gitignore
 ├── data/
 │   ├── raw/                 # Source/reference material
 │   ├── processed/           # Cleaned and validated datasets
 │   ├── synthetic/           # Synthetic scenario CSV parts
 │   └── manifests/           # Locality manifests and QA reports
-└── docs/
-    └── data-dictionary.md
+├── docs/
+│   └── data-dictionary.md
+└── scripts/
+    └── merge_dataset_parts.py
 ```
+
+## Validate or merge the 20 parts
+
+Run validation only:
+
+```bash
+python scripts/merge_dataset_parts.py --input-dir ./data/synthetic --validate-only
+```
+
+Merge the parts in numerical order, keeping only one header:
+
+```bash
+python scripts/merge_dataset_parts.py --input-dir ./data/synthetic --output ./data/processed/punjab_all.csv
+```
+
+By default, the script checks for 20 parts and exactly 1,748,000 data rows. Use `--parts` and `--expected-data-rows` when working with a different export.
 
 ## Reproducibility and validation
 
